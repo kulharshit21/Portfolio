@@ -88,7 +88,7 @@ const CustomCursor: React.FC = () => {
         className={`${cursorClasses} rounded-full bg-white`}
         style={cursorInnerStyle}
       />
-      <style jsx global>{`
+      <style>{`
         body {
           cursor: none;
         }

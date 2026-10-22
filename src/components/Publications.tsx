@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { BookOpen } from 'lucide-react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { useGSAP, gsap, ScrollTrigger } from '../lib/gsapSetup';
 import {
   cn,
@@ -16,6 +16,8 @@ interface Publication {
   date: string;
   statusLabel: string;
   statusVariant: 'published' | 'accepted';
+  href: string;
+  linkLabel: string;
 }
 
 const publications: Publication[] = [
@@ -27,6 +29,8 @@ const publications: Publication[] = [
     date: 'Jun 2024',
     statusLabel: '✅ Published — IEEE',
     statusVariant: 'published',
+    href: 'https://doi.org/10.1109/ICCCNT61001.2024.10724122',
+    linkLabel: 'Read via DOI',
   },
   {
     id: 2,
@@ -36,6 +40,8 @@ const publications: Publication[] = [
     date: '2026',
     statusLabel: '🕐 Accepted & Presented — Proceedings Awaited',
     statusVariant: 'accepted',
+    href: 'https://github.com/kulharshit21/Research-Project-HybridDR-Net-',
+    linkLabel: 'Research artifacts',
   },
 ];
 
@@ -189,6 +195,15 @@ const Publications: React.FC = () => {
                       <p className="mt-1 font-mono text-xs text-muted">
                         {pub.date}
                       </p>
+                      <a
+                        href={pub.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-accent-2 hover:text-foreground"
+                      >
+                        {pub.linkLabel}
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                      </a>
                     </div>
                   </div>
                   <span

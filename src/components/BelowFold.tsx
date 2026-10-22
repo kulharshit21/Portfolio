@@ -6,8 +6,6 @@ import Experience from './Experience';
 import Certifications from './Certifications';
 import Education from './Education';
 import Publications from './Publications';
-import ExtraCurriculars from './ExtraCurriculars';
-import References from './References';
 import Contact from './Contact';
 import Footer from './Footer';
 import { CurrentlyBuilding } from './CurrentlyBuilding';
@@ -23,16 +21,20 @@ export default function BelowFold() {
 
   return (
     <>
-      <div className="section-band section-band--even">
-        <Skills />
-      </div>
-      <SectionDivider />
       <div className="section-band section-band--odd">
         <Projects />
       </div>
       <SectionDivider />
       <div className="section-band section-band--even">
+        <Skills />
+      </div>
+      <SectionDivider />
+      <div className="section-band section-band--odd">
         <Experience />
+      </div>
+      <SectionDivider />
+      <div className="section-band section-band--even">
+        <Publications />
       </div>
       <SectionDivider />
       <div className="section-band section-band--odd">
@@ -44,18 +46,6 @@ export default function BelowFold() {
       </div>
       <SectionDivider />
       <div className="section-band section-band--odd">
-        <Publications />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--even">
-        <ExtraCurriculars />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--odd">
-        <References />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--even">
         <Contact />
       </div>
       <SectionDivider />

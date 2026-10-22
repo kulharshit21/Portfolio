@@ -22,37 +22,37 @@ interface Experience {
 const experiences: Experience[] = [
   {
     id: 1,
-    role: "Research Intern",
-    company: "Lights Innovation Lab",
-    location: "Online - USA",
-    period: "Oct 2024 - Dec 2025",
+    role: 'Research Intern',
+    company: 'Lights Innovation Lab',
+    location: 'Remote · USA',
+    period: 'Oct 2024 - Jan 2026',
     description: [
-      "Analyzed sleep disorder datasets using Python and statistical methods",
-      "Contributed technical sections to research publications on diagnostic models"
-    ]
+      'Co-authored RiGE, a risk-informed ensemble for multi-class sleep-disorder classification from biosignal data.',
+      'Built a reproducible 10-fold evaluation harness reaching 99.24% retained accuracy at an approximately 12% rejection rate.',
+    ],
   },
   {
     id: 2,
-    role: "Intern",
-    company: "RhynoEV",
-    location: "Remote",
-    period: "Jun 2024 - Aug 2024",
+    role: 'Software Engineering Intern',
+    company: 'RTips Technology',
+    location: 'Remote',
+    period: 'Jun 2025 - Jul 2025',
     description: [
-      "Developed a WCAG-compliant React app with REST API integration",
-      "Collaborated in Agile sprints; reduced bounce rate by ~20%"
-    ]
+      'Profiled, debugged, and refactored C/C++ graphics workloads for more consistent production output.',
+      'Worked with performance testing and CI/CD-oriented engineering practices in a remote team.',
+    ],
   },
   {
     id: 3,
-    role: "Graphics Intern",
-    company: "RTips Technology",
-    location: "Remote",
-    period: "Jun 2025 - Jul 2025",
+    role: 'Web Development Intern',
+    company: 'RhynoEV',
+    location: 'Remote',
+    period: 'Jun 2024 - Aug 2024',
     description: [
-      "Optimized C algorithms, improving execution time by ~15%",
-      "Ensured code quality and performance testing for CI/CD integration"
-    ]
-  }
+      'Built responsive React interfaces and integrated REST APIs for an electric-mobility product experience.',
+      'Contributed accessibility and performance improvements within an Agile delivery workflow.',
+    ],
+  },
 ];
 
 const Experience: React.FC = () => {

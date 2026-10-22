@@ -1,83 +1,35 @@
 import React, { useRef } from 'react';
-import { InfiniteMovingCards } from './aceternity/InfiniteMovingCards';
+import { BrainCircuit, CloudCog, DatabaseZap, PanelsTopLeft } from 'lucide-react';
 import { useGSAP, gsap } from '../lib/gsapSetup';
-import {
-  cn,
-  sectionParallaxBg,
-  sectionShell,
-  sectionTitleMargin,
-} from '../lib/utils';
+import { cn, sectionParallaxBg, sectionShell } from '../lib/utils';
 import { bindSectionHeadingReveal, bindSectionParallax } from '../lib/sectionGsap';
 
-type CategoryRow = { label: string; names: string[]; direction: 'left' | 'right' };
-
-const skillCategories: CategoryRow[] = [
+const capabilities = [
   {
-    label: '🤖 AI / ML',
-    direction: 'left',
-    names: [
-      'Python',
-      'PyTorch',
-      'OpenCV',
-      'Deep Learning',
-      'Computer Vision',
-      'Machine Learning',
-      'MLflow',
-      'XGBoost',
-      'LangChain',
-      'ChromaDB',
-      'RAGAS',
-      'Model Compression',
-      'Scikit-learn',
-      'Jupyter Notebook',
-    ],
+    title: 'Applied AI & research',
+    summary: 'Models with evaluation, uncertainty, and documented limitations—not notebook-only demos.',
+    skills: ['PyTorch', 'XGBoost', 'Computer Vision', 'Causal ML', 'RAG', 'LoRA / PEFT'],
+    Icon: BrainCircuit,
   },
   {
-    label: '🌐 Full-Stack Development',
-    direction: 'right',
-    names: [
-      'React.js',
-      'Next.js',
-      'Node.js',
-      'Express.js',
-      'TypeScript',
-      'JavaScript',
-      'Tailwind CSS',
-      'FastAPI',
-      'REST APIs',
-    ],
+    title: 'Data & streaming systems',
+    summary: 'Pipelines that move from raw events and files to features, analytics, and decisions.',
+    skills: ['Kafka', 'PySpark', 'Bytewax', 'Pandas', 'PyArrow', 'Delta Lake'],
+    Icon: DatabaseZap,
   },
   {
-    label: '🗄️ Databases & Cloud',
-    direction: 'left',
-    names: [
-      'PostgreSQL',
-      'MongoDB',
-      'Redis',
-      'Supabase',
-      'AWS',
-      'Docker',
-      'Kafka',
-      'Bytewax',
-      'Grafana',
-    ],
+    title: 'Backend & product',
+    summary: 'Typed APIs and interfaces that make complex systems usable and inspectable.',
+    skills: ['FastAPI', 'Python', 'TypeScript', 'React', 'Next.js', 'PostgreSQL'],
+    Icon: PanelsTopLeft,
   },
   {
-    label: '⚙️ Core CS',
-    direction: 'right',
-    names: [
-      'Python',
-      'Java',
-      'C++',
-      'C',
-      'SQL',
-      'DSA',
-      'OOP',
-      'Git',
-      'Postman',
-    ],
+    title: 'Cloud & operations',
+    summary: 'Reproducible deployments with model tracking, observability, and secure data access.',
+    skills: ['AWS', 'Azure', 'Docker', 'MLflow', 'Redis', 'CI/CD'],
+    Icon: CloudCog,
   },
-];
+] as const;
 
 const Skills: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -88,55 +40,49 @@ const Skills: React.FC = () => {
       const section = sectionRef.current;
       bindSectionParallax(section);
       bindSectionHeadingReveal(section);
-
-      gsap.from(section.querySelectorAll('.skill-pill'), {
-        y: 30,
+      gsap.from(section.querySelectorAll('.capability-card'), {
+        y: 32,
         opacity: 0,
-        duration: 0.5,
-        stagger: { amount: 0.8, from: 'random' },
-        ease: 'back.out(1.4)',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 75%',
-          once: true,
-        },
+        duration: 0.55,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: section, start: 'top 76%', once: true },
       });
     },
     { scope: sectionRef }
   );
 
   return (
-    <section
-      ref={sectionRef}
-      id="skills"
-      className={cn(
-        'skills-section relative overflow-hidden',
-        sectionShell
-      )}
-    >
+    <section ref={sectionRef} id="skills" className={cn('relative overflow-hidden', sectionShell)}>
       <div className={sectionParallaxBg} aria-hidden />
       <div className="relative z-10 container mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-        <div className={cn(sectionTitleMargin, 'text-center md:text-left')}>
-          <h2 className="section-heading font-display text-[2.0625rem] font-normal md:text-[2.475rem]">
-            <span className="relative inline-block">
-              Skills
-              <span className="heading-underline absolute bottom-0 left-0 h-1 w-full origin-left bg-accent-2" />
-            </span>
+        <header className="mb-10 max-w-4xl md:mb-14">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-accent-2">00 / capabilities</p>
+          <h2 className="section-heading font-display text-4xl font-normal leading-tight md:text-6xl">
+            Built across the stack.
           </h2>
-        </div>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+            A focused toolkit shaped by shipped systems, research experiments, and operational constraints.
+          </p>
+        </header>
 
-        <div className="flex flex-col gap-9">
-          {skillCategories.map((category) => (
-            <div key={category.label}>
-              <h3 className="mb-[1.1rem] font-dm text-[1.1rem] font-semibold tracking-wide text-foreground">
-                {category.label}
-              </h3>
-              <InfiniteMovingCards
-                items={category.names.map((name) => ({ title: name }))}
-                direction={category.direction}
-                cardClassName="skill-pill"
-              />
-            </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {capabilities.map(({ title, summary, skills, Icon }, index) => (
+            <article key={title} className="capability-card group rounded-2xl border border-border/80 bg-surface/65 p-5 transition-colors hover:border-accent-2/35 hover:bg-surface md:p-7">
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <Icon className="h-7 w-7 text-accent-2" strokeWidth={1.5} aria-hidden />
+                <span className="font-mono text-[10px] text-muted/60">0{index + 1}</span>
+              </div>
+              <h3 className="font-display text-2xl text-foreground">{title}</h3>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{summary}</p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${title} technologies`}>
+                {skills.map((skill) => (
+                  <li key={skill} className="rounded-md border border-border bg-bg/55 px-2.5 py-1.5 font-mono text-[11px] text-foreground/80">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </div>

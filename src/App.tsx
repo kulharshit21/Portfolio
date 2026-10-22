@@ -53,7 +53,7 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Harshit Kulkarni | Computer Science Student';
+    document.title = 'Harshit Kulkarni | AI Systems Engineer & Researcher';
     window.history.scrollRestoration = 'manual';
     stripHashOnReload();
     window.scrollTo(0, 0);

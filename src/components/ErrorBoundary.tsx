@@ -1,4 +1,4 @@
-import React, { Component, ErrorInfo, ReactNode } from 'react';
+import { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 
 interface Props {
@@ -52,7 +52,7 @@ class ErrorBoundary extends Component<Props, State> {
               Please try refreshing the page or return to the home page.
             </p>
             
-            {process.env.NODE_ENV === 'development' && this.state.error && (
+            {import.meta.env.DEV && this.state.error && (
               <div className="mb-6 p-4 bg-slate-900/50 rounded-lg text-left">
                 <p className="text-xs text-red-400 font-mono break-all">
                   {this.state.error.toString()}

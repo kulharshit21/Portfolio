@@ -1,6 +1,4 @@
-/** Projects section — ids 1–4 legacy; 5–6 added 2026. */
-
-export type PortfolioProjectTypeBadge = { emoji: string; label: string };
+export type PortfolioProjectTypeBadge = { label: string };
 
 export type PortfolioProjectCaseStudy = {
   problem: string;
@@ -12,169 +10,177 @@ export type PortfolioProjectCaseStudy = {
 export type PortfolioProject = {
   id: number;
   title: string;
+  eyebrow: string;
   description: string;
-  /** One-line impact / metric for the card. */
   outcome: string;
+  metric: string;
+  metricLabel: string;
   technologies: string[];
-  image: string;
   githubLink: string;
-  period?: string;
+  liveLink?: string;
+  period: string;
+  accent: 'cyan' | 'blue' | 'amber' | 'violet' | 'rose' | 'emerald';
   typeBadges: PortfolioProjectTypeBadge[];
-  /** Expandable “case study” blurbs for selected projects. */
-  caseStudy?: PortfolioProjectCaseStudy;
+  featured?: boolean;
+  caseStudy: PortfolioProjectCaseStudy;
 };
 
+/**
+ * Selected work only: every entry has a public proof link and a concrete result.
+ * The ordering intentionally leads with systems depth, then research and product work.
+ */
 export const portfolioProjects: PortfolioProject[] = [
   {
     id: 1,
-    title: 'ByteWatch – Real-Time Fraud Detection Platform',
+    title: 'ByteWatch',
+    eyebrow: 'Real-time fraud operations',
     description:
-      'Real-time fraud detection using streaming pipelines + ML. Built fraud scoring APIs, engineered transactional features, XGBoost prediction, MLflow model tracking.',
-    outcome: 'Fraud scoring APIs + streaming features with MLflow-tracked models',
-    technologies: [
-      'Python',
-      'XGBoost',
-      'Kafka',
-      'Bytewax',
-      'MLflow',
-      'PostgreSQL',
-      'Redis',
-      'FastAPI',
-      'Docker',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+      'A production-minded fraud platform spanning event ingestion, online features, hybrid ML + rules scoring, analyst workflows, drift monitoring, and retraining.',
+    outcome: 'Designed the full path from transaction event to explainable analyst decision.',
+    metric: '<50ms',
+    metricLabel: 'end-to-end scoring',
+    technologies: ['Kafka', 'Bytewax', 'XGBoost', 'Redis', 'FastAPI', 'MLflow'],
     githubLink: 'https://github.com/kulharshit21/bytewatch-fraud-platform',
-    typeBadges: [{ emoji: '🤖', label: 'AI/ML' }],
+    period: '2026',
+    accent: 'cyan',
+    typeBadges: [{ label: 'Streaming ML' }, { label: 'MLOps' }],
+    featured: true,
     caseStudy: {
       problem:
-        'Need low-latency scoring on transactional streams with traceable model versions for audits.',
-      role: 'Pipeline design, feature engineering, FastAPI scoring service, MLflow integration.',
-      stack: 'Python, Kafka, Bytewax, XGBoost, Redis, PostgreSQL, Docker.',
+        'Fraud teams need live behavioral context, traceable decisions, and feedback loops—not another offline classifier.',
+      role:
+        'System architecture, streaming feature pipeline, scoring API, model registry, observability, and analyst console.',
+      stack:
+        'Kafka, Bytewax, Redis, XGBoost, FastAPI, PostgreSQL, MLflow, Evidently, Docker.',
       result:
-        'End-to-end streaming path with persisted scores and experiment tracking suitable for iterative model upgrades.',
+        'A working event-to-decision platform with persisted reason codes, model tracking, drift reports, and analyst feedback.',
     },
   },
   {
     id: 2,
-    title: 'HybridDR-Net – Diabetic Retinopathy Grading',
+    title: 'ExperimentIQ',
+    eyebrow: 'Causal inference platform',
     description:
-      'Deep learning model for multi-stage diabetic retinopathy grading using retinal fundus images. Medical image classification with cross-domain performance improvement.',
-    outcome: 'Multi-stage DR grading with stronger cross-domain generalization',
-    technologies: [
-      'Python',
-      'PyTorch',
-      'OpenCV',
-      'Deep Learning',
-      'Computer Vision',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80',
-    githubLink: 'https://github.com/kulharshit21/Research-Project-HybridDR-Net-',
-    typeBadges: [{ emoji: '🤖', label: 'AI/ML' }],
+      'An end-to-end experimentation engine with statistical guardrails, GPU-trained uplift models, a grounded reporting agent, and a live SSE dashboard.',
+    outcome: 'Validated Type I error and compared heterogeneous treatment-effect models against known ground truth.',
+    metric: '0.0005',
+    metricLabel: 'TARNet calibration MSE',
+    technologies: ['PyTorch', 'XGBoost', 'FastAPI', 'React', 'SSE', 'NVIDIA NIM'],
+    githubLink: 'https://github.com/kulharshit21/experimentiq',
+    period: '2026',
+    accent: 'violet',
+    typeBadges: [{ label: 'Causal ML' }, { label: 'Statistics' }],
+    featured: true,
+    caseStudy: {
+      problem:
+        'Experiment dashboards often report lift without power checks, peeking protection, or treatment-effect calibration.',
+      role:
+        'Statistics engine, synthetic ground-truth generator, XGBoost T-Learner, PyTorch TARNet, API, and reporting UI.',
+      stack:
+        'Python, PyTorch, XGBoost, FastAPI, React, Server-Sent Events, NVIDIA NIM.',
+      result:
+        'Nominal 5% Type I error in null simulations; TARNet reached 4–7× lower calibration error than the baseline.',
+    },
   },
   {
     id: 3,
-    title: 'Autonomous KYC – AI-Powered Identity Verification',
+    title: 'HybridDR-Net',
+    eyebrow: 'Medical AI research',
     description:
-      'AI KYC system with OCR, face match, liveness detection, and risk scoring. Auto-classifies as approve / reject / manual review.',
-    outcome: 'Automated triage: approve / reject / manual review with risk scoring',
-    technologies: [
-      'FastAPI',
-      'OpenCV',
-      'OCR',
-      'Face Verification',
-      'Liveness Detection',
-      'React',
-      'Node.js',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80',
-    githubLink: 'https://github.com/kulharshit21/autonomous-kyc',
-    typeBadges: [
-      { emoji: '🤖', label: 'AI/ML' },
-      { emoji: '🌐', label: 'Full-Stack' },
-    ],
+      'A bidirectional cross-attention architecture combining DINOv2 and ConvNeXt for five-class diabetic-retinopathy grading and cross-domain transfer.',
+    outcome: 'Accepted and presented at HCSET 2026, with limitations documented alongside results.',
+    metric: '0.9475',
+    metricLabel: 'source-domain QWK',
+    technologies: ['PyTorch', 'DINOv2', 'ConvNeXt', 'Deep CORAL', 'MC-Dropout'],
+    githubLink: 'https://github.com/kulharshit21/Research-Project-HybridDR-Net-',
+    period: '2025–26',
+    accent: 'rose',
+    typeBadges: [{ label: 'Research' }, { label: 'Computer Vision' }],
+    caseStudy: {
+      problem:
+        'Retinal grading models struggle with class imbalance, subtle grade boundaries, and performance loss across clinical datasets.',
+      role:
+        'Co-designed the dual-encoder fusion architecture, adaptation strategy, uncertainty analysis, and research reporting.',
+      stack:
+        'PyTorch, DINOv2-Large, ConvNeXt-Large, Deep CORAL, focal loss, MC-Dropout.',
+      result:
+        '92.86% accuracy on 98,750 images and 0.8173 QWK on an unseen target domain without target-label fine-tuning.',
+    },
   },
   {
     id: 4,
-    title: 'CareLedger – Multi-Role Healthcare Records Platform',
+    title: 'AetherTraffic',
+    eyebrow: 'Physics-informed decision system',
     description:
-      'Multi-role healthcare platform for patients, doctors, hospitals, pharmacies, labs, caregivers, admins. Includes prescriptions, consent workflows, role-based access.',
-    outcome: 'Seven-role workflows with prescriptions, consent, and RBAC',
-    technologies: [
-      'Next.js',
-      'TypeScript',
-      'Supabase',
-      'PostgreSQL',
-      'Tailwind CSS',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
-    githubLink: 'https://github.com/kulharshit21/SEPM-CareLedger',
-    typeBadges: [{ emoji: '🌐', label: 'Full-Stack' }],
+      'Turns parking-violation and traffic data into hotspot detection, congestion forecasting, explainable risk, and optimized dispatch recommendations.',
+    outcome: 'Advanced to Round 2 of Flipkart Gridlock 2.0 with a technical report and live dashboard.',
+    metric: '298K',
+    metricLabel: 'records analyzed',
+    technologies: ['HDBSCAN', 'XGBoost', 'SHAP', 'LWR Theory', 'FastAPI'],
+    githubLink: 'https://github.com/kulharshit21/aether-traffic',
+    liveLink: 'https://aether-traffic.vercel.app/',
+    period: '2026',
+    accent: 'amber',
+    typeBadges: [{ label: 'Applied ML' }, { label: 'Optimization' }],
+    caseStudy: {
+      problem:
+        'Reactive parking enforcement misses where violations create the greatest network-level congestion impact.',
+      role:
+        'Physics-based congestion model, spatial clustering, demand forecasting, SHAP explanations, and dispatch optimization.',
+      stack:
+        'Python, HDBSCAN, XGBoost, SHAP, geospatial analysis, knapsack optimization, FastAPI.',
+      result:
+        'A stakeholder-facing decision system and 13-slide solution deck selected beyond Round 1.',
+    },
   },
   {
     id: 5,
-    title: 'FinSight RAG – Financial Document Intelligence',
+    title: 'TalentLens',
+    eyebrow: 'Distributed talent intelligence',
     description:
-      'RAG chatbot for financial documents with XGBoost fraud scoring and RAGAS evaluation pipeline. Supports document Q&A with retrieval accuracy metrics (faithfulness, relevance).',
-    outcome: 'Document Q&A with RAGAS faithfulness + relevance tracking',
-    technologies: [
-      'Python',
-      'LangChain',
-      'ChromaDB',
-      'FastAPI',
-      'XGBoost',
-      'RAGAS',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-    githubLink: 'https://github.com/kulharshit21/finsight-rag',
+      'A three-service analytics system that transforms large candidate and job datasets into skill-demand insights and low-latency recommendations.',
+    outcome: 'Distributed ETL, interactive analytics, and a containerized recommendation API in one reproducible stack.',
+    metric: '150K+',
+    metricLabel: 'profiles + jobs processed',
+    technologies: ['PySpark', 'AWS S3', 'FastAPI', 'React', 'Redux', 'Docker'],
+    githubLink: 'https://github.com/kulharshit21/TalentLens',
     period: '2026',
-    typeBadges: [
-      { emoji: '🤖', label: 'AI/ML' },
-      { emoji: '🔗', label: 'RAG' },
-    ],
+    accent: 'emerald',
+    typeBadges: [{ label: 'Data Engineering' }, { label: 'Full Stack' }],
     caseStudy: {
       problem:
-        'Financial analysts need grounded answers from long PDFs with measurable retrieval quality—not generic chat.',
-      role: 'RAG stack design, Chroma retrieval, FastAPI surface, RAGAS eval loop, fraud score integration.',
-      stack: 'Python, LangChain, ChromaDB, FastAPI, XGBoost, RAGAS.',
+        'Recruiting data is fragmented, expensive to aggregate, and slow to convert into useful market or candidate signals.',
+      role:
+        'PySpark ETL, Parquet analytics, recommendation API, dashboard state management, and container orchestration.',
+      stack:
+        'PySpark, AWS S3, Parquet, FastAPI, React, Redux Toolkit, Docker Compose.',
       result:
-        'Repeatable eval pipeline for faithfulness/relevance alongside conversational Q&A over documents.',
+        'Processed 100K+ candidate profiles and 50K job posts; served top-five matches in under 100ms.',
     },
   },
   {
     id: 6,
-    title: 'Self-Pruning MLP-Mixer – Neural Network Compression',
+    title: 'Autonomous KYC',
+    eyebrow: 'Identity verification workflow',
     description:
-      'Custom self-pruning MLP-Mixer where every Linear layer uses a learnable sigmoid gate. Trained with CE + λ·Σσ(g) loss — model prunes itself during training. Achieved 83.86% accuracy on CIFAR-10 with up to 128× weight compression. Submitted for Tredence AI Engineering Internship 2026 case study.',
-    outcome: '83.86% on CIFAR-10 · up to 128× weight compression',
-    technologies: [
-      'Python',
-      'PyTorch',
-      'Deep Learning',
-      'MLP-Mixer',
-      'Model Compression',
-      'CIFAR-10',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
-    githubLink:
-      'https://github.com/kulharshit21/self-pruning-prunable-mixer-cifar10',
+      'A configurable four-stage identity workflow for document extraction, validation, face matching, liveness checks, and risk scoring.',
+    outcome: 'One pipeline across Aadhaar, PAN, passports, and driving licences, including noisy image conditions.',
+    metric: '<3s',
+    metricLabel: 'verification flow',
+    technologies: ['OCR', 'OpenCV', 'Face Match', 'Liveness', 'React', 'Node.js'],
+    githubLink: 'https://github.com/kulharshit21/autonomous-kyc',
     period: '2026',
-    typeBadges: [
-      { emoji: '🤖', label: 'AI/ML' },
-      { emoji: '🔬', label: 'Research' },
-    ],
+    accent: 'blue',
+    typeBadges: [{ label: 'Computer Vision' }, { label: 'Product' }],
     caseStudy: {
       problem:
-        'Compress large MLP-Mixer blocks without hand-tuned pruning schedules—let gates learn what to drop during training.',
-      role: 'Architecture + loss design (CE + λ·Σσ(g)), CIFAR-10 training, compression reporting.',
-      stack: 'Python, PyTorch, custom gated Linear layers.',
+        'Manual identity checks are slow and inconsistent across document formats and real-world capture conditions.',
+      role:
+        'OCR and document pipeline, face and liveness stages, risk aggregation, API integration, and review dashboard.',
+      stack:
+        'OpenCV, OCR, face verification, liveness detection, React, Node.js, REST APIs.',
       result:
-        '83.86% accuracy with aggressive sparsity; documented for internship case study submission.',
+        'Automated 20+ field extractions and end-to-end scoring across four document types with sub-three-second processing.',
     },
   },
 ];

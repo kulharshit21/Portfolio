@@ -10,8 +10,6 @@ import {
   BadgeCheck,
   GraduationCap,
   BookOpen,
-  Trophy,
-  BookMarked,
   Mail,
   FileText,
 } from 'lucide-react';
@@ -36,9 +34,10 @@ type NavItem = {
 
 const navItems: readonly NavItem[] = [
   { label: 'Home', target: '#home', Icon: Home },
-  { label: 'Skills', target: '#skills', Icon: Layers },
-  { label: 'Projects', target: '#projects', Icon: FolderKanban },
+  { label: 'Work', target: '#projects', Icon: FolderKanban },
+  { label: 'Capabilities', navShort: 'Skills', target: '#skills', Icon: Layers },
   { label: 'Experience', target: '#experience', Icon: Briefcase },
+  { label: 'Research', navShort: 'Papers', target: '#publications', Icon: BookOpen },
   {
     label: 'Certificates',
     navShort: 'Certs',
@@ -46,13 +45,6 @@ const navItems: readonly NavItem[] = [
     Icon: BadgeCheck,
   },
   { label: 'Education', target: '#education', Icon: GraduationCap },
-  { label: 'Publications', target: '#publications', Icon: BookOpen },
-  {
-    label: 'Activities',
-    target: '#extra-curriculars',
-    Icon: Trophy,
-  },
-  { label: 'References', target: '#references', Icon: BookMarked },
   { label: 'Contact', target: '#contact', Icon: Mail },
 ];
 

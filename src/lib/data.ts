@@ -14,15 +14,19 @@ export const heroContent = {
       parts: [{ text: 'Kulkarni', emphasized: true }],
     },
   ] as const,
-  role: 'AI Engineer in Training · 4× Certified · IEEE Published · Open to Internships',
-  getInTouchLabel: 'Get in Touch',
+  eyebrow: 'AI systems · data platforms · applied research',
+  headline: 'I build AI systems that hold up beyond the demo.',
+  role:
+    'Final-year Computer Science student turning ambitious ideas into measurable, production-minded systems—from streaming fraud detection to medical AI research.',
+  primaryCtaLabel: 'Explore selected work',
+  secondaryCtaLabel: 'View GitHub',
   portraitAlt:
     'Professional headshot of Harshit Kulkarni, a Computer Science student and ML researcher, wearing a white shirt and smiling confidently',
 } as const;
 
 /** Slim strip above footer: what you are focused on learning / shipping. */
 export const siteStrip = {
-  eyebrow: 'Now exploring',
+  eyebrow: 'Currently building',
   body:
-    'Agentic RAG eval patterns, lean model compression for edge deployment, and tighter Core Web Vitals on content-heavy SPAs. Open to research collaborations and high-impact internships.',
+    'A 750GB Aditya-L1 solar-flare forecasting pipeline with distributed training, causal features, and GOES/XRS cross-validation.',
 } as const;

@@ -14,12 +14,21 @@ interface Certification {
   title: string;
   issuer: string;
   date: string;
-  badgeUrl: string;
+  badgeUrl?: string;
   logoSrc: string;
   logoAlt: string;
 }
 
 const certifications: Certification[] = [
+  {
+    id: 0,
+    title: 'AWS Certified Machine Learning Engineer – Associate',
+    issuer: 'Amazon Web Services',
+    date: 'May 2026',
+    logoSrc:
+      'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg',
+    logoAlt: 'Amazon Web Services',
+  },
   {
     id: 1,
     title: 'AWS Certified Developer – Associate',
@@ -171,7 +180,7 @@ const Certifications: React.FC = () => {
           )}
         >
           <span className="relative inline-block">
-            Certificates & Training
+            Credentials
             <span className="heading-underline absolute bottom-0 left-0 h-1 w-full origin-left bg-accent-2" />
           </span>
         </h2>
@@ -203,15 +212,21 @@ const Certifications: React.FC = () => {
                 </h3>
                 <p className="mb-4 font-dm text-sm text-muted">{cert.date}</p>
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <motion.a
-                    href={cert.badgeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ y: -2 }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-accent-2/50 bg-accent-2/10 px-3 py-2 font-mono text-xs font-medium text-accent-2"
-                  >
-                    Verify ↗
-                  </motion.a>
+                  {cert.badgeUrl ? (
+                    <motion.a
+                      href={cert.badgeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      whileHover={{ y: -2 }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-accent-2/50 bg-accent-2/10 px-3 py-2 font-mono text-xs font-medium text-accent-2"
+                    >
+                      Verify ↗
+                    </motion.a>
+                  ) : (
+                    <span className="inline-flex rounded-lg border border-border bg-bg/40 px-3 py-2 font-mono text-xs text-muted">
+                      Credential listed on résumé
+                    </span>
+                  )}
                 </div>
               </article>
             ))}

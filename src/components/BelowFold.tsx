@@ -32,7 +32,7 @@ export default function BelowFold() {
           <h3>B.Tech in Computer Science and Engineering</h3>
           <p>SRM Institute of Science and Technology, Kattankulathur</p>
           <p>
-            July 2023 – December 2027 (expected)
+            July 2023 – June 2027
             <br />
             CGPA 8.63/10
           </p>

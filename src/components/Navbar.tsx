@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 const sections = [
   'Projects',
   'Publications',
@@ -31,8 +31,14 @@ export default function Navbar() {
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
           Portfolio<span>.</span>
         </a>
-        <a className="resume" href="/Harshit-Kulkarni.pdf" download>
-          <Download size={17} aria-hidden />
+        <a
+          className="resume"
+          href="https://drive.google.com/file/d/1dHgENZ9X0BoRzsD-Hh2F0fXvpKyNZsy8/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View résumé in Google Drive (opens in new tab)"
+        >
+          <FileText size={17} aria-hidden />
           Résumé
         </a>
         <button

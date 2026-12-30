@@ -55,6 +55,11 @@ export default function Contact() {
         <a href={'mailto:' + email}>{email}</a>
         <br />
         <a href="mailto:hk0534@srmist.edu.in">hk0534@srmist.edu.in</a>
+        <p>
+          <a href="/Harshit-Kulkarni.pdf" download>
+            Download résumé (PDF, 2 pages)
+          </a>
+        </p>
       </div>
       <form
         onSubmit={send}

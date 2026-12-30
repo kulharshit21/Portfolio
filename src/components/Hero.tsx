@@ -22,9 +22,9 @@ export default function Hero() {
             AI systems engineer &amp; medical AI researcher
           </p>
           <p>
-            I build tools that help coding agents remember decisions, flag
-            suspicious transactions and grade retinal images. I’m a final-year
-            computer science student at SRMIST.
+            I’m a final-year computer science student at SRMIST. I build memory
+            tools for coding agents, detect fraud in transaction streams, and
+            study how AI grades retinal images.
           </p>
           <div className="location">
             <MapPin size={17} aria-hidden />

@@ -1,14 +1,14 @@
 const papers = [
   [
     'IEEE ICCCNT 2024',
-    'Published, co-author',
+    'Published. Co-author.',
     'Enhancing Efficiency of Wind Farm Energy using Digital Twin Technology',
     'https://doi.org/10.1109/ICCCNT61001.2024.10724122',
     'Read paper',
   ],
   [
     'MARC 2027',
-    'Accepted. Registration paid, presentation pending. First and corresponding author.',
+    'Accepted. Registration paid. Presentation pending. First and corresponding author.',
     'The Mild-Grade Challenge: Resolution and Fusion in Cross-Dataset Diabetic Retinopathy Grading',
     'https://doi.org/10.57967/hf/11665',
     'Model weights',
@@ -22,7 +22,7 @@ const papers = [
   ],
   [
     'MAMAGuard-Net',
-    'Manuscript in preparation, first and corresponding author',
+    'Manuscript in preparation. First and corresponding author.',
     'Smooth Shared Affine Intensity Augmentation for Multisource Breast Tumor Segmentation in Dynamic Contrast-Enhanced MRI: A Controlled Internal Evaluation',
     'https://doi.org/10.57967/hf/11666',
     'Open research release',

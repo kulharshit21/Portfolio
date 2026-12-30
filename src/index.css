@@ -622,3 +622,43 @@ footer {
     mask-image: linear-gradient(90deg, transparent 13%, black 29%);
   }
 }
+.copy-line,
+.copy-action {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.copy-action {
+  min-height: 44px;
+  gap: 7px;
+  color: var(--gold);
+  font-size: 16px;
+}
+.copy-value {
+  display: block;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.study summary {
+  justify-content: start;
+  gap: 10px;
+}
+.study summary::before {
+  content: '+';
+}
+.study[open] summary::before {
+  content: '−';
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study[open] p,
+  .copy-action .lucide-check {
+    animation: show-result 0.22s ease-out;
+  }
+  @keyframes show-result {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

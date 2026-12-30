@@ -1,3 +1,4 @@
+import CopyButton from './CopyButton';
 import { useState, type FormEvent } from 'react';
 const email = 'kulharshit21@gmail.com';
 export default function Contact() {
@@ -52,8 +53,10 @@ export default function Contact() {
           Open to six-month internships from January to June 2027 and full-time
           roles for 2027 graduates.
         </p>
-        <a href={'mailto:' + email}>{email}</a>
-        <br />
+        <div className="copy-line">
+          <a href={'mailto:' + email}>{email}</a>
+          <CopyButton label="email" value={email} />
+        </div>
         <a href="mailto:hk0534@srmist.edu.in">hk0534@srmist.edu.in</a>
         <p>
           <a href="/Harshit-Kulkarni.pdf" download>

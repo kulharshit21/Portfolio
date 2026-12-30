@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
+// All buttons share one clipboard. A rejected write must not block the next one.
+let queue = Promise.resolve();
+let latest = 0;
+
 export default function CopyButton({
   label,
   value,
@@ -9,13 +13,18 @@ export default function CopyButton({
   value: string;
 }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(value);
-      setStatus('copied');
-    } catch {
-      setStatus('manual');
-    }
+
+  function copy() {
+    const attempt = ++latest;
+    setStatus('idle');
+    queue = queue.then(async () => {
+      try {
+        await navigator.clipboard.writeText(value);
+        if (attempt === latest) setStatus('copied');
+      } catch {
+        if (attempt === latest) setStatus('manual');
+      }
+    });
   }
   return (
     <>
@@ -37,9 +46,18 @@ export default function CopyButton({
         </span>
       </button>
       {status === 'manual' && (
-        <p role="status">
-          Select and copy manually <code className="copy-value">{value}</code>
-        </p>
+        <div className="manual-copy">
+          <span role="status">
+            Automatic copy unavailable. Tab to select the {label}, then copy.
+          </span>
+          <input
+            aria-label={label + ' to copy'}
+            readOnly
+            value={value}
+            onFocus={(event) => event.currentTarget.select()}
+            onClick={(event) => event.currentTarget.select()}
+          />
+        </div>
       )}
     </>
   );

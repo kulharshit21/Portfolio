@@ -4,6 +4,7 @@ interface Certification {
   issuer: string;
   date: string;
   badgeUrl?: string;
+  validation?: string;
 }
 
 const certifications: Certification[] = [
@@ -27,7 +28,8 @@ const certifications: Certification[] = [
     id: 0,
     title: 'AWS Certified Machine Learning Engineer – Associate',
     issuer: 'Amazon Web Services',
-    date: 'May 2026',
+    date: 'May 10, 2026 – May 10, 2029',
+    validation: '257d7e321dff4e79844bfc51ceb74b61',
   },
   {
     id: 1,
@@ -71,6 +73,19 @@ export default function Certifications() {
           <li key={c.id}>
             {c.badgeUrl ? <a href={c.badgeUrl}>{c.title}</a> : c.title} (
             {c.date})
+            {c.validation && (
+              <details className="certificate">
+                <summary>Verify AWS certification</summary>
+                <p>
+                  Enter this validation number on the{' '}
+                  <a href="https://aws.amazon.com/verification">
+                    AWS verification page
+                  </a>
+                  .
+                </p>
+                <code>{c.validation}</code>
+              </details>
+            )}
           </li>
         ))}
       </ul>

@@ -7,11 +7,11 @@ export const featured = [
       'Coding agents lose context between sessions. ContextForge retrieves the decisions and bug reports relevant to the next task.',
     result: '83.3% of critical facts recalled',
     detail:
-      'Across 30 scenarios, keeping the most recent notes recalled 44% at the same token budget. The local tool ranks notes with BM25 and filters superseded facts before assembling a handoff.',
+      'Across 30 scenarios, ContextForge recalled 83.3% of critical facts. Using only the most recent notes yielded 44% recall at the same token budget. The local tool ranks notes with BM25 and filters superseded facts before assembling a handoff.',
     stack: 'TypeScript, Python, SQLite',
   },
   {
-    name: 'The mild-grade challenge',
+    name: 'The Mild-Grade Challenge',
     repo: 'hybriddr-resolution-benchmark',
     domain: 'Medical imaging',
     summary:
@@ -40,7 +40,7 @@ export const more = [
     summary:
       'An engineering agent that works across drawings, spreadsheets and PDFs.',
     detail:
-      'The agent reads selected files in a separate task container and checks CAD output before submission. On 29 public development tasks, nonzero scores rose from 10 to 18 and runner crashes fell from five to zero.',
+      'The agent reads selected files in a separate task container and checks CAD output before submission. Of 29 public development tasks, the number with a nonzero score rose from 10 to 18. Runner crashes fell from five to zero.',
     stack: 'Python, Docker, WebSockets',
   },
   {
@@ -84,7 +84,7 @@ export const more = [
     repo: 'unified-engineering-workbench',
     summary: 'A desktop application for thermal simulation and 3D inspection.',
     detail:
-      'The thermal solver distributes independent cases across a bounded thread pool. On 10,000 cases using a Ryzen AI 9 HX 370, eight threads ran 4.36 times faster than the single-thread baseline.',
+      'The thermal solver distributes independent cases across a bounded thread pool. On 10,000 cases using a Ryzen AI 9 HX 370, eight threads ran 4.36 times as fast as a single thread.',
     stack: 'C++17, Qt 6, CMake',
   },
 ];

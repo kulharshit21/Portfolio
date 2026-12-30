@@ -17,6 +17,11 @@ export default function BelowFold() {
             Python, PyTorch, scikit-learn, XGBoost, Transformers, LoRA,
             retrieval-augmented generation
           </dd>
+          <dt>Medical imaging and evaluation</dt>
+          <dd>
+            Retinal image grading, 3D MRI segmentation, cross-dataset
+            validation, calibration, DINOv2, ConvNeXt, nnU-Net
+          </dd>
           <dt>Data platforms</dt>
           <dd>SQL, PostgreSQL, PySpark, Redis, Kafka, Bytewax, MLflow</dd>
           <dt>Applications and infrastructure</dt>

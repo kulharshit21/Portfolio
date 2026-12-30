@@ -8,14 +8,14 @@ const papers = [
   ],
   [
     'MARC 2027',
-    'Accepted, first and corresponding author',
+    'Accepted. Registration paid, presentation pending. First and corresponding author.',
     'The Mild-Grade Challenge: Resolution and Fusion in Cross-Dataset Diabetic Retinopathy Grading',
     'https://doi.org/10.57967/hf/11665',
     'Model weights',
   ],
   [
     'HCSET 2026',
-    'Presented, first author. Proceedings pending.',
+    'Accepted and presented. First author. Proceedings pending.',
     'HybridDR-Net: Bidirectional Cross-Attention Fusion of DINOv2 and ConvNeXt for Multi-Stage Diabetic Retinopathy Grading',
     'https://github.com/kulharshit21/Research-Project-HybridDR-Net-',
     'Research code',
@@ -33,6 +33,7 @@ export default function Publications() {
     <section id="publications" className="split">
       <div>
         <h2>Publications &amp; research</h2>
+        <p>One published paper and two accepted conference papers.</p>
         <a href="https://scholar.google.com/citations?user=vNAKXr8AAAAJ&hl=en">
           Google Scholar
         </a>{' '}

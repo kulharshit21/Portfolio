@@ -8,6 +8,22 @@ interface Certification {
 
 const certifications: Certification[] = [
   {
+    id: 5,
+    title: 'Claude 101 (course badge)',
+    issuer: 'Claude Academy',
+    date: 'Dec 2026',
+    badgeUrl:
+      'https://academy.claude.com/verify/eaffa97256ab29e932fd4b61dec37ba8',
+  },
+  {
+    id: 6,
+    title: 'Introduction to Claude Cowork (course badge)',
+    issuer: 'Claude Academy',
+    date: 'Dec 2026',
+    badgeUrl:
+      'https://academy.claude.com/verify/a265a4755ebfa271fe86d5be8c50fc1a',
+  },
+  {
     id: 0,
     title: 'AWS Certified Machine Learning Engineer – Associate',
     issuer: 'Amazon Web Services',

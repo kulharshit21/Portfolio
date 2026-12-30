@@ -1,9 +1,11 @@
+import Results from './Results';
 import { featured, more } from '../lib/projectsData';
 import { BrainCircuit, ScanEye, Activity, ChevronDown } from 'lucide-react';
 const icons = [BrainCircuit, ScanEye, Activity];
 function Evidence({ project }: { project: (typeof more)[number] }) {
   return (
     <>
+      <Results repo={project.repo} />
       <p>{project.detail}</p>
       <p className="stack">{project.stack}</p>
       <a href={'https://github.com/kulharshit21/' + project.repo}>

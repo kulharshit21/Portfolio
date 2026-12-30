@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-// All buttons share one clipboard. A rejected write must not block the next one.
-let queue = Promise.resolve();
+// Share only the feedback sequence. Each write must start in its own user gesture.
+const manualFallbackMs = 2000;
 let latest = 0;
 
 export default function CopyButton({
@@ -14,18 +14,26 @@ export default function CopyButton({
 }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'manual'>('idle');
 
-  function copy() {
+  async function copy() {
     const attempt = ++latest;
     setStatus('idle');
-    queue = queue.then(async () => {
-      try {
-        await navigator.clipboard.writeText(value);
-        if (attempt === latest) setStatus('copied');
-      } catch {
-        if (attempt === latest) setStatus('manual');
-      }
-    });
+    let timer: number | undefined;
+    try {
+      const write = navigator.clipboard.writeText(value);
+      const result = await Promise.race([
+        write.then(() => 'copied' as const),
+        new Promise<'manual'>((resolve) => {
+          timer = window.setTimeout(() => resolve('manual'), manualFallbackMs);
+        }),
+      ]);
+      if (attempt === latest) setStatus(result);
+    } catch {
+      if (attempt === latest) setStatus('manual');
+    } finally {
+      window.clearTimeout(timer);
+    }
   }
+
   return (
     <>
       <button
@@ -48,7 +56,7 @@ export default function CopyButton({
       {status === 'manual' && (
         <div className="manual-copy">
           <span role="status">
-            Automatic copy unavailable. Tab to select the {label}, then copy.
+            Copy not confirmed. Tab to select the {label}, then copy.
           </span>
           <input
             aria-label={label + ' to copy'}

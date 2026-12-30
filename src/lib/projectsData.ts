@@ -1,186 +1,90 @@
-export type PortfolioProjectTypeBadge = { label: string };
-
-export type PortfolioProjectCaseStudy = {
-  problem: string;
-  role: string;
-  stack: string;
-  result: string;
-};
-
-export type PortfolioProject = {
-  id: number;
-  title: string;
-  eyebrow: string;
-  description: string;
-  outcome: string;
-  metric: string;
-  metricLabel: string;
-  technologies: string[];
-  githubLink: string;
-  liveLink?: string;
-  period: string;
-  accent: 'cyan' | 'blue' | 'amber' | 'violet' | 'rose' | 'emerald';
-  typeBadges: PortfolioProjectTypeBadge[];
-  featured?: boolean;
-  caseStudy: PortfolioProjectCaseStudy;
-};
-
-/**
- * Selected work only: every entry has a public proof link and a concrete result.
- * The ordering intentionally leads with systems depth, then research and product work.
- */
-export const portfolioProjects: PortfolioProject[] = [
+export const featured = [
   {
-    id: 1,
-    title: 'ByteWatch',
-    eyebrow: 'Real-time fraud operations',
-    description:
-      'A production-minded fraud platform spanning event ingestion, online features, hybrid ML + rules scoring, analyst workflows, drift monitoring, and retraining.',
-    outcome: 'Designed the full path from transaction event to explainable analyst decision.',
-    metric: '<50ms',
-    metricLabel: 'end-to-end scoring',
-    technologies: ['Kafka', 'Bytewax', 'XGBoost', 'Redis', 'FastAPI', 'MLflow'],
-    githubLink: 'https://github.com/kulharshit21/bytewatch-fraud-platform',
-    period: '2026',
-    accent: 'cyan',
-    typeBadges: [{ label: 'Streaming ML' }, { label: 'MLOps' }],
-    featured: true,
-    caseStudy: {
-      problem:
-        'Fraud teams need live behavioral context, traceable decisions, and feedback loops—not another offline classifier.',
-      role:
-        'System architecture, streaming feature pipeline, scoring API, model registry, observability, and analyst console.',
-      stack:
-        'Kafka, Bytewax, Redis, XGBoost, FastAPI, PostgreSQL, MLflow, Evidently, Docker.',
-      result:
-        'A working event-to-decision platform with persisted reason codes, model tracking, drift reports, and analyst feedback.',
-    },
+    name: 'ContextForge AI',
+    repo: 'contextforge-ai',
+    domain: 'Agent memory',
+    summary:
+      'Coding agents lose context between sessions. ContextForge retrieves the decisions and bug reports relevant to the next task.',
+    result: '83.3% of critical facts recalled',
+    detail:
+      'Across 30 scenarios, keeping the most recent notes recalled 44% at the same token budget. The local tool ranks notes with BM25 and filters superseded facts before assembling a handoff.',
+    stack: 'TypeScript, Python, SQLite',
   },
   {
-    id: 2,
-    title: 'ExperimentIQ',
-    eyebrow: 'Causal inference platform',
-    description:
-      'An end-to-end experimentation engine with statistical guardrails, GPU-trained uplift models, a grounded reporting agent, and a live SSE dashboard.',
-    outcome: 'Validated Type I error and compared heterogeneous treatment-effect models against known ground truth.',
-    metric: '0.0005',
-    metricLabel: 'TARNet calibration MSE',
-    technologies: ['PyTorch', 'XGBoost', 'FastAPI', 'React', 'SSE', 'NVIDIA NIM'],
-    githubLink: 'https://github.com/kulharshit21/experimentiq',
-    period: '2026',
-    accent: 'violet',
-    typeBadges: [{ label: 'Causal ML' }, { label: 'Statistics' }],
-    featured: true,
-    caseStudy: {
-      problem:
-        'Experiment dashboards often report lift without power checks, peeking protection, or treatment-effect calibration.',
-      role:
-        'Statistics engine, synthetic ground-truth generator, XGBoost T-Learner, PyTorch TARNet, API, and reporting UI.',
-      stack:
-        'Python, PyTorch, XGBoost, FastAPI, React, Server-Sent Events, NVIDIA NIM.',
-      result:
-        'Nominal 5% Type I error in null simulations; TARNet reached 4–7× lower calibration error than the baseline.',
-    },
+    name: 'The mild-grade challenge',
+    repo: 'hybriddr-resolution-benchmark',
+    domain: 'Medical imaging',
+    summary:
+      'Can a larger retinal image help a model catch mild diabetic retinopathy? I tested resolution and model choice across 33,213 screened images.',
+    result: '95 runs across three datasets',
+    detail:
+      'Moving from 224 to 448 pixels raised the fusion model’s mild-grade F1 from 0.083 to 0.230. A simpler 448-pixel CNN reached 0.344 in roughly a third of the compute time.',
+    stack: 'PyTorch, DINOv2, ConvNeXt',
   },
   {
-    id: 3,
-    title: 'HybridDR-Net',
-    eyebrow: 'Medical AI research',
-    description:
-      'A bidirectional cross-attention architecture combining DINOv2 and ConvNeXt for five-class diabetic-retinopathy grading and cross-domain transfer.',
-    outcome: 'Accepted and presented at HCSET 2026, with limitations documented alongside results.',
-    metric: '0.9475',
-    metricLabel: 'source-domain QWK',
-    technologies: ['PyTorch', 'DINOv2', 'ConvNeXt', 'Deep CORAL', 'MC-Dropout'],
-    githubLink: 'https://github.com/kulharshit21/Research-Project-HybridDR-Net-',
-    period: '2025–26',
-    accent: 'rose',
-    typeBadges: [{ label: 'Research' }, { label: 'Computer Vision' }],
-    caseStudy: {
-      problem:
-        'Retinal grading models struggle with class imbalance, subtle grade boundaries, and performance loss across clinical datasets.',
-      role:
-        'Co-designed the dual-encoder fusion architecture, adaptation strategy, uncertainty analysis, and research reporting.',
-      stack:
-        'PyTorch, DINOv2-Large, ConvNeXt-Large, Deep CORAL, focal loss, MC-Dropout.',
-      result:
-        '92.86% accuracy on 98,750 images and 0.8173 QWK on an unseen target domain without target-label fine-tuning.',
-    },
+    name: 'ByteWatch',
+    repo: 'bytewatch-fraud-platform',
+    domain: 'Streaming data',
+    summary:
+      'A fraud review console shows analysts which rules and model signals flagged each transaction.',
+    result: '36 automated tests',
+    detail:
+      'Bytewax reads Kafka events and uses Redis to track transaction frequency and sudden location changes. XGBoost scores each event alongside explicit rules. The suite includes 28 Python and 8 TypeScript tests.',
+    stack: 'Kafka, Redis, FastAPI, Next.js',
+  },
+];
+export const more = [
+  {
+    name: 'PLE Pareto',
+    repo: 'ple-pareto-pe',
+    summary:
+      'An engineering agent that works across drawings, spreadsheets and PDFs.',
+    detail:
+      'The agent reads selected files in a separate task container and checks CAD output before submission. On 29 public development tasks, nonzero scores rose from 10 to 18 and runner crashes fell from five to zero.',
+    stack: 'Python, Docker, WebSockets',
   },
   {
-    id: 4,
-    title: 'AetherTraffic',
-    eyebrow: 'Physics-informed decision system',
-    description:
-      'Turns parking-violation and traffic data into hotspot detection, congestion forecasting, explainable risk, and optimized dispatch recommendations.',
-    outcome: 'Advanced to Round 2 of Flipkart Gridlock 2.0 with a technical report and live dashboard.',
-    metric: '298K',
-    metricLabel: 'records analyzed',
-    technologies: ['HDBSCAN', 'XGBoost', 'SHAP', 'LWR Theory', 'FastAPI'],
-    githubLink: 'https://github.com/kulharshit21/aether-traffic',
-    liveLink: 'https://aether-traffic.vercel.app/',
-    period: '2026',
-    accent: 'amber',
-    typeBadges: [{ label: 'Applied ML' }, { label: 'Optimization' }],
-    caseStudy: {
-      problem:
-        'Reactive parking enforcement misses where violations create the greatest network-level congestion impact.',
-      role:
-        'Physics-based congestion model, spatial clustering, demand forecasting, SHAP explanations, and dispatch optimization.',
-      stack:
-        'Python, HDBSCAN, XGBoost, SHAP, geospatial analysis, knapsack optimization, FastAPI.',
-      result:
-        'A stakeholder-facing decision system and 13-slide solution deck selected beyond Round 1.',
-    },
+    name: 'PlantOps Copilot',
+    repo: 'PlantOps-Copilot',
+    summary: 'A maintenance assistant that cites plant safety procedures.',
+    detail:
+      'The assistant combines equipment failure predictions with relevant manual excerpts to draft inspection checklists and work orders. PostgreSQL policies restrict records by plant and role.',
+    stack: 'FastAPI, pgvector, scikit-learn',
   },
   {
-    id: 5,
-    title: 'TalentLens',
-    eyebrow: 'Distributed talent intelligence',
-    description:
-      'A three-service analytics system that transforms large candidate and job datasets into skill-demand insights and low-latency recommendations.',
-    outcome: 'Distributed ETL, interactive analytics, and a containerized recommendation API in one reproducible stack.',
-    metric: '150K+',
-    metricLabel: 'profiles + jobs processed',
-    technologies: ['PySpark', 'AWS S3', 'FastAPI', 'React', 'Redux', 'Docker'],
-    githubLink: 'https://github.com/kulharshit21/TalentLens',
-    period: '2026',
-    accent: 'emerald',
-    typeBadges: [{ label: 'Data Engineering' }, { label: 'Full Stack' }],
-    caseStudy: {
-      problem:
-        'Recruiting data is fragmented, expensive to aggregate, and slow to convert into useful market or candidate signals.',
-      role:
-        'PySpark ETL, Parquet analytics, recommendation API, dashboard state management, and container orchestration.',
-      stack:
-        'PySpark, AWS S3, Parquet, FastAPI, React, Redux Toolkit, Docker Compose.',
-      result:
-        'Processed 100K+ candidate profiles and 50K job posts; served top-five matches in under 100ms.',
-    },
+    name: 'Solar filament segmentation',
+    repo: 'solar-filament-final-draft',
+    summary:
+      'Detecting and separating overlapping structures in solar imagery.',
+    detail:
+      'YOLO proposes regions, Mask2Former maps structures and SAM refines boundaries. The pipeline produced 1,261 non-overlapping instances across 180 test images and ranked 77th on the final Kaggle leaderboard.',
+    stack: 'YOLO11, Mask2Former, SAM 2.1',
   },
   {
-    id: 6,
-    title: 'Autonomous KYC',
-    eyebrow: 'Identity verification workflow',
-    description:
-      'A configurable four-stage identity workflow for document extraction, validation, face matching, liveness checks, and risk scoring.',
-    outcome: 'One pipeline across Aadhaar, PAN, passports, and driving licences, including noisy image conditions.',
-    metric: '<3s',
-    metricLabel: 'verification flow',
-    technologies: ['OCR', 'OpenCV', 'Face Match', 'Liveness', 'React', 'Node.js'],
-    githubLink: 'https://github.com/kulharshit21/autonomous-kyc',
-    period: '2026',
-    accent: 'blue',
-    typeBadges: [{ label: 'Computer Vision' }, { label: 'Product' }],
-    caseStudy: {
-      problem:
-        'Manual identity checks are slow and inconsistent across document formats and real-world capture conditions.',
-      role:
-        'OCR and document pipeline, face and liveness stages, risk aggregation, API integration, and review dashboard.',
-      stack:
-        'OpenCV, OCR, face verification, liveness detection, React, Node.js, REST APIs.',
-      result:
-        'Automated 20+ field extractions and end-to-end scoring across four document types with sub-three-second processing.',
-    },
+    name: 'ExperimentIQ',
+    repo: 'experimentiq',
+    summary:
+      'An A/B testing dashboard that estimates who benefits from a change.',
+    detail:
+      'On synthetic cohorts of over 10,000 rows, I compared two treatment-effect models. TARNet achieved a calibration mean squared error of 0.000518 versus 0.003505 for an XGBoost T-learner.',
+    stack: 'PyTorch, XGBoost, React',
+  },
+  {
+    name: 'CareLedger',
+    repo: 'SEPM-CareLedger',
+    summary:
+      'A team capstone connecting hospital queues, prescriptions and patient consent.',
+    detail:
+      'Eight roles share a workspace with live wait estimates and priority handling for emergencies. Row-level policies cover 50 database tables. The test suite includes five end-to-end browser tests.',
+    stack: 'Next.js, Supabase, Playwright',
+    demo: 'https://careledgerlive.vercel.app/',
+  },
+  {
+    name: 'Engineering workbench',
+    repo: 'unified-engineering-workbench',
+    summary: 'A desktop application for thermal simulation and 3D inspection.',
+    detail:
+      'The thermal solver distributes independent cases across a bounded thread pool. On 10,000 cases using a Ryzen AI 9 HX 370, eight threads ran 4.36 times faster than the single-thread baseline.',
+    stack: 'C++17, Qt 6, CMake',
   },
 ];

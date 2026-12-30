@@ -1,58 +1,62 @@
-import { useLayoutEffect } from 'react';
-import { ScrollTrigger } from '../lib/gsapSetup';
-import Skills from './Skills';
 import Projects from './Projects';
+import Publications from './Publications';
 import Experience from './Experience';
 import Certifications from './Certifications';
-import Education from './Education';
-import Publications from './Publications';
 import Contact from './Contact';
-import Footer from './Footer';
-import { CurrentlyBuilding } from './CurrentlyBuilding';
-import { SectionDivider } from './SectionDivider';
-
-/** One lazy boundary = one JS chunk after hero; faster than N separate Suspense waits. */
 export default function BelowFold() {
-  useLayoutEffect(() => {
-    ScrollTrigger.refresh();
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, []);
-
   return (
     <>
-      <div className="section-band section-band--odd">
-        <Projects />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--even">
-        <Skills />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--odd">
-        <Experience />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--even">
-        <Publications />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--odd">
-        <Certifications />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--even">
-        <Education />
-      </div>
-      <SectionDivider />
-      <div className="section-band section-band--odd">
-        <Contact />
-      </div>
-      <SectionDivider />
-      <CurrentlyBuilding />
-      <div className="section-band section-band--odd">
-        <Footer />
-      </div>
+      <Projects />
+      <Publications />
+      <Experience />
+      <section id="skills" className="split">
+        <h2>Skills</h2>
+        <dl>
+          <dt>Machine learning</dt>
+          <dd>
+            Python, PyTorch, scikit-learn, XGBoost, Transformers, LoRA,
+            retrieval-augmented generation
+          </dd>
+          <dt>Data platforms</dt>
+          <dd>SQL, PostgreSQL, PySpark, Redis, Kafka, Bytewax, MLflow</dd>
+          <dt>Applications and infrastructure</dt>
+          <dd>
+            TypeScript, React, Next.js, FastAPI, C++, Qt, AWS, Docker,
+            Kubernetes, GitHub Actions
+          </dd>
+        </dl>
+      </section>
+      <section id="education" className="split">
+        <h2>Education</h2>
+        <div>
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <p>SRM Institute of Science and Technology, Kattankulathur</p>
+          <p>
+            July 2023 – December 2027 (expected)
+            <br />
+            CGPA 8.63/10
+          </p>
+        </div>
+      </section>
+      <Certifications />
+      <section id="competitions" className="split">
+        <h2>Competitions</h2>
+        <div>
+          <h3>Solar Filament Panoptic Segmentation</h3>
+          <p>77th on the final Kaggle leaderboard in 2026.</p>
+          <h3>Novartis Breast Cancer Progression Prediction</h3>
+          <p>
+            348th of 4,934 teams on the live leaderboard as of December 30,
+            2026.
+          </p>
+          <a href="https://www.kaggle.com/harshitkulkarni07">Kaggle profile</a>
+        </div>
+      </section>
+      <Contact />
+      <footer>
+        © {new Date().getFullYear()} Harshit Ravindra Kulkarni{' '}
+        <a href="#home">Back to top</a>
+      </footer>
     </>
   );
 }

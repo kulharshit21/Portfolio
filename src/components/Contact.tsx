@@ -8,7 +8,7 @@ export default function Contact() {
     if (busy) return;
     const form = e.currentTarget;
     const data = new FormData(form);
-    for (const field of form.querySelectorAll('input,textarea')) {
+    for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea')) {
       const value = field.value.trim();
       if (!value || (field.name === 'message' && value.length < 10)) {
         field.setCustomValidity(
@@ -105,3 +105,4 @@ export default function Contact() {
     </section>
   );
 }
+
